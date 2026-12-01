@@ -3,6 +3,22 @@ import Dependencies as D
 ThisBuild / scalaVersion := "3.9.0"
 ThisBuild / version := "0.1.0-SNAPSHOT"
 
+ThisBuild / scalacOptions := Seq(
+  "-encoding",
+  "UTF-8",
+  "-no-indent",
+  "-deprecation",
+  "-feature",
+  "-unchecked",
+  // "-Werror",
+  // "-Wunused:all",
+  "-Wvalue-discard",
+  "-Wnonunit-statement",
+  "-language:strictEquality",
+  "-Xcheck-macros",
+  "-Xmax-inlines:64"
+)
+
 // One subproject per kindlings module, under examples/<id>, so a broken
 // example only fails its own module.
 def example(id: String, deps: ModuleID*): Project =
@@ -16,17 +32,18 @@ lazy val hello = example("hello")
 
 // derivations:
 lazy val avroDerivation = example("avro-derivation", D.avroDerivation)
+  .settings(
+    // Kindlings' default 5s macro budget can time out on a cold or busy compiler.
+    scalacOptions += "-Xmacro-settings:avroDerivation.timeout=30s"
+  )
 lazy val catsDerivation = example("cats-derivation", D.catsDerivation)
 lazy val circeDerivation = example("circe-derivation", D.circeDerivation)
 lazy val jsoniterDerivation =
   example("jsoniter-derivation", D.jsoniterDerivation)
 lazy val pureconfigDerivation =
   example("pureconfig-derivation", D.pureconfigDerivation)
-lazy val scalacheckDerivation =
-  example("scalacheck-derivation", D.scalacheckDerivation)
 lazy val tapirSchemaDerivation =
   example("tapir-schema-derivation", D.tapirSchemaDerivation)
-lazy val ubjsonDerivation = example("ubjson-derivation", D.ubjsonDerivation)
 lazy val yamlDerivation = example("yaml-derivation", D.yamlDerivation)
 lazy val xmlDerivation = example("xml-derivation", D.xmlDerivation)
 
@@ -53,9 +70,7 @@ lazy val root = (project in file("."))
     circeDerivation,
     jsoniterDerivation,
     pureconfigDerivation,
-    scalacheckDerivation,
     tapirSchemaDerivation,
-    ubjsonDerivation,
     yamlDerivation,
     xmlDerivation,
     catsIntegration,

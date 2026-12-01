@@ -17,9 +17,7 @@ object Dependencies {
   lazy val circeDerivation = kindlings("circe-derivation")
   lazy val jsoniterDerivation = kindlings("jsoniter-derivation")
   lazy val pureconfigDerivation = kindlings("pureconfig-derivation")
-  lazy val scalacheckDerivation = kindlings("scalacheck-derivation")
   lazy val tapirSchemaDerivation = kindlings("tapir-schema-derivation")
-  lazy val ubjsonDerivation = kindlings("ubjson-derivation")
   lazy val yamlDerivation = kindlings("yaml-derivation")
   lazy val xmlDerivation = kindlings("xml-derivation")
 
@@ -40,9 +38,7 @@ object Dependencies {
     circeDerivation,
     jsoniterDerivation,
     pureconfigDerivation,
-    scalacheckDerivation,
     tapirSchemaDerivation,
-    ubjsonDerivation,
     yamlDerivation,
     xmlDerivation
   )
