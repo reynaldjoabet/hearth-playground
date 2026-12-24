@@ -1,9 +1,5 @@
 package example
 
-object Hello extends Greeting with App {
-  println(greeting)
-}
+val greeting: String = "hello"
 
-trait Greeting {
-  lazy val greeting: String = "hello"
-}
+@main def hello(): Unit = println(greeting)
