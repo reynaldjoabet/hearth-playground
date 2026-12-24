@@ -2,8 +2,8 @@ import sbt._
 
 object Dependencies {
   private object Versions {
-    val munit = "0.7.29"
-    val kindlings = "0.4.1"
+    val munit = "1.3.7"
+    val kindlings = "0.4.2"
   }
 
   lazy val munit = "org.scalameta" %% "munit" % Versions.munit

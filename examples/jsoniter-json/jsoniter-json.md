@@ -53,10 +53,10 @@ time of writing). Nothing else needs adding.
 In another sbt project:
 
 ```scala
-libraryDependencies += "com.kubuszok" %% "kindlings-jsoniter-json" % "0.4.1"
+libraryDependencies += "com.kubuszok" %% "kindlings-jsoniter-json" % "0.4.2"
 
 // Cross-platform (JVM / Scala.js / Scala Native):
-libraryDependencies += "com.kubuszok" %%% "kindlings-jsoniter-json" % "0.4.1"
+libraryDependencies += "com.kubuszok" %%% "kindlings-jsoniter-json" % "0.4.2"
 ```
 
 The upstream docs also say to add `jsoniter-scala-core` explicitly:
