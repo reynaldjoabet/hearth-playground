@@ -1,6 +1,11 @@
 package example.avro
 
-import hearth.kindlings.avroderivation.{AvroDecoder, AvroEncoder, AvroIO, AvroSchemaFor}
+import hearth.kindlings.avroderivation.{
+  AvroDecoder,
+  AvroEncoder,
+  AvroIO,
+  AvroSchemaFor
+}
 
 class ModelsSpec extends munit.FunSuite {
 
