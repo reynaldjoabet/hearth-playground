@@ -37,7 +37,8 @@ lazy val avroDerivation = example("avro-derivation", D.avroDerivation)
     scalacOptions += "-Xmacro-settings:avroDerivation.timeout=30s"
   )
 lazy val catsDerivation = example("cats-derivation", D.catsDerivation)
-lazy val circeDerivation = example("circe-derivation", D.circeDerivation)
+lazy val circeDerivation =
+  example("circe-derivation", D.circeDerivation, D.circeParser % Test)
 lazy val jsoniterDerivation =
   example("jsoniter-derivation", D.jsoniterDerivation)
 lazy val pureconfigDerivation =

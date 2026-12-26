@@ -4,9 +4,12 @@ object Dependencies {
   private object Versions {
     val munit = "1.3.7"
     val kindlings = "0.4.2"
+    // Keep on the circe-core version that kindlings-circe-derivation uses.
+    val circe = "0.14.17"
   }
 
   lazy val munit = "org.scalameta" %% "munit" % Versions.munit
+  lazy val circeParser = "io.circe" %% "circe-parser" % Versions.circe
 
   private def kindlings(module: String): ModuleID =
     "com.kubuszok" %% s"kindlings-$module" % Versions.kindlings
